@@ -1,9 +1,12 @@
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
+using PortfolioApi.Auth;
 using PortfolioApi.Models;
 
 namespace PortfolioApi.Data;
 
-public class PortfolioDbContext : DbContext
+public class PortfolioDbContext : IdentityDbContext<IdentityUser>
 {
     public PortfolioDbContext(DbContextOptions<PortfolioDbContext> options) : base(options)
     {
@@ -14,6 +17,16 @@ public class PortfolioDbContext : DbContext
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+        // Eerst Identity zijn tabellen laten configureren (AspNetUsers, AspNetRoles, ...).
+        base.OnModelCreating(modelBuilder);
+
+        // De drie rollen. Vaste Id's en ConcurrencyStamps, anders ziet EF bij elke migratie een wijziging.
+        modelBuilder.Entity<IdentityRole>().HasData(
+        new IdentityRole { Id = "1", Name = Rollen.Gast, NormalizedName = "GAST", ConcurrencyStamp = "1" },
+        new IdentityRole { Id = "2", Name = Rollen.Editor, NormalizedName = "EDITOR", ConcurrencyStamp = "2" },
+        new IdentityRole { Id = "3", Name = Rollen.Admin, NormalizedName = "ADMIN", ConcurrencyStamp = "3" }
+    );
+
         modelBuilder.Entity<Project>().HasData(
             new Project { Id = 1, Titel = "Dummy project 1", Beschrijving = "Een webapp in C# waarmee teams taken verdelen en deadlines bijhouden.", Categorie = "C#", GitHubUrl = null, Datum = new DateTime(2025, 1, 1) },
             new Project { Id = 2, Titel = "Portfolio Website", Beschrijving = "Een persoonlijke portfolio website gebouwd met HTML, CSS en JavaScript.", Categorie = "JavaScript", GitHubUrl = "https://github.com/pangsiubao/portfolio", Datum = new DateTime(2026, 1, 1) },
