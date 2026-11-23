@@ -26,7 +26,6 @@ Alle code staat in `backend/PortfolioApi`:
 | `Dtos/`        | Wat de API ontvangt en terugstuurt. Geen enkel endpoint ontvangt of verstuurt een entiteit.             |
 | `Migrations/`  | De EF Core-migraties waarmee de database wordt aangemaakt en bijgewerkt.                                |
 
-
 ## De applicatie starten
 
 ### SQL Server configureren
