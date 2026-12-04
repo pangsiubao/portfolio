@@ -1,8 +1,3 @@
--- Kent een rol toe aan een bestaande gebruiker in de LOKALE database.
--- Pas de twee waarden hieronder aan. Er staan geen wachtwoorden in dit script.
--- Uitvoeren: sqlcmd -S "(localdb)\mssqllocaldb" -d PortfolioDb -i rol-toekennen.sql
--- Daarna moet de gebruiker OPNIEUW INLOGGEN: de rollen zitten in de cookie.
-
 DECLARE @Email nvarchar(256) = N'';
 DECLARE @Rol   nvarchar(256) = N'';   -- N'Editor' of N'Admin'
 
