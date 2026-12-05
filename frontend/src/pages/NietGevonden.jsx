@@ -1,3 +1,3 @@
 export default function NietGevonden() {
-  return <h1>pagina niet gevonden</h1>
+  return <h1>Pagina niet gevonden</h1>
 }
