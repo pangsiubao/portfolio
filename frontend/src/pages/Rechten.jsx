@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { request } from '../api/client'
+import { createProject } from '../api/projects'
 import { foutTekst } from '../api/foutmelding'
 import { useAuth } from '../context/auth'
 
@@ -12,7 +12,7 @@ export default function Rechten() {
   async function probeer() {
     setUitkomst(null)
     try {
-      await request('/projects', { method: 'POST', body: {} })
+      await createProject({}) // leeg project, alleen om de rechten te testen
       setUitkomst('De API accepteerde het verzoek.')
     } catch (err) {
       setUitkomst(err.status === 400

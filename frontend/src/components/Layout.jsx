@@ -28,7 +28,7 @@ export default function Layout() {
             )}
             {gebruiker && (
               <li>
-                <span>
+                <span className="gebruiker">
                   {gebruiker.email} ({gebruiker.rollen.join(', ')})
                 </span>{' '}
                 <button type="button" onClick={handleUitloggen}>Uitloggen</button>

@@ -33,9 +33,9 @@ export default function Projecten() {
       </section>
       {melding && <p className="container status melding" role="status">{melding}</p>}
       {kanSchrijven && (
-        <p className="container">
-          <Link to="/projecten/nieuw">+ Nieuw project</Link>
-        </p>
+        <div className="container knop-balk">
+          <Link to="/projecten/nieuw" className="knop">+ Nieuw project</Link>
+        </div>
       )}
       <section className="section" aria-label="Projectenoverzicht">
         {laden && <p className="container status" role="status">Projecten laden…</p>}

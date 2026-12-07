@@ -33,9 +33,9 @@ export default function Blogs() {
       </section>
       {melding && <p className="container status melding" role="status">{melding}</p>}
       {kanSchrijven && (
-        <p className="container">
-          <Link to="/blogs/nieuw">+ Nieuwe blog</Link>
-        </p>
+        <div className="container knop-balk">
+          <Link to="/blogs/nieuw" className="knop">+ Nieuwe blog</Link>
+        </div>
       )}
       <section className="section" aria-label="Blogoverzicht">
         {laden && <p className="container status" role="status">Blogs laden…</p>}

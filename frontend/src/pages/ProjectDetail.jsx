@@ -78,7 +78,7 @@ export default function ProjectDetail() {
 
       {kanSchrijven && (
         <div className="knoppen">
-          <Link to={`/projecten/${id}/bewerken`}>Wijzigen</Link>{' '}
+          <Link to={`/projecten/${id}/bewerken`} className="knop">Wijzigen</Link>{' '}
           <button type="button" onClick={handleVerwijderen}>Verwijderen</button>
         </div>
       )}

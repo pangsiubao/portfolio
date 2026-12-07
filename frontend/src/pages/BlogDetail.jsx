@@ -69,7 +69,7 @@ export default function BlogDetail() {
 
       {kanSchrijven && (
         <div className="knoppen">
-          <Link to={`/blogs/${id}/bewerken`}>Wijzigen</Link>{' '}
+          <Link to={`/blogs/${id}/bewerken`} className="knop">Wijzigen</Link>{' '}
           <button type="button" onClick={handleVerwijderen}>Verwijderen</button>
         </div>
       )}
