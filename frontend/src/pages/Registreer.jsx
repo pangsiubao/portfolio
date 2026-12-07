@@ -34,32 +34,34 @@ export default function Registreer() {
   return (
     <section className="section container">
       <h1>Registreren</h1>
-      <form onSubmit={handleSubmit} noValidate>
-        <label htmlFor="email">E-mailadres</label>
-        <input
-          id="email"
-          type="email"
-          autoComplete="email"
-          required
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-        />
-
-        <label htmlFor="wachtwoord">Wachtwoord</label>
-        <input
-          id="wachtwoord"
-          type="password"
-          autoComplete="new-password"
-          required
-          minLength={8}
-          aria-describedby="wachtwoord-hulp"
-          value={wachtwoord}
-          onChange={(e) => setWachtwoord(e.target.value)}
-        />
-        <p id="wachtwoord-hulp">
-          Minimaal 8 tekens, met een hoofdletter, een kleine letter, een cijfer en een leesteken.
-        </p>
-
+      <form className="formulier" onSubmit={handleSubmit} noValidate>
+        <div className="veld">
+          <label htmlFor="email">E-mailadres</label>
+          <input
+            id="email"
+            type="email"
+            autoComplete="email"
+            required
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+          />
+        </div>
+        <div className="veld">
+          <label htmlFor="wachtwoord">Wachtwoord</label>
+          <input
+            id="wachtwoord"
+            type="password"
+            autoComplete="new-password"
+            required
+            minLength={8}
+            aria-describedby="wachtwoord-hulp"
+            value={wachtwoord}
+            onChange={(e) => setWachtwoord(e.target.value)}
+          />
+          <p className="hint" id="wachtwoord-hulp">
+            Minimaal 8 tekens, met een hoofdletter, een kleine letter, een cijfer en een leesteken.
+          </p>
+        </div>
         {fouten.length > 0 && (
           <ul role="alert">
             {fouten.map((fout) => (

@@ -87,22 +87,25 @@ export default function BlogFormulier() {
     <section className="section container">
       <h1>{isBewerken ? 'Blog wijzigen' : 'Nieuwe blog'}</h1>
 
-      <form onSubmit={handleSubmit} noValidate>
-        <label htmlFor="titel">Titel</label>
-        <input id="titel" name="titel" required maxLength={100} value={waarden.titel} onChange={wijzig} />
-
-        <label htmlFor="inhoud">Inhoud</label>
-        <textarea id="inhoud" name="inhoud" required rows={10} value={waarden.inhoud} onChange={wijzig} />
-
-        <label htmlFor="publicatiedatum">Publicatiedatum</label>
-        <input
-          id="publicatiedatum"
-          name="publicatiedatum"
-          type="date"
-          value={waarden.publicatiedatum}
-          onChange={wijzig}
-        />
-
+      <form className="formulier" onSubmit={handleSubmit} noValidate>
+        <div className="veld">
+          <label htmlFor="titel">Titel</label>
+          <input id="titel" name="titel" required maxLength={100} value={waarden.titel} onChange={wijzig} />
+        </div>
+        <div className="veld">
+          <label htmlFor="inhoud">Inhoud</label>
+          <textarea id="inhoud" name="inhoud" required rows={10} value={waarden.inhoud} onChange={wijzig} />
+        </div>
+        <div className="veld">
+          <label htmlFor="publicatiedatum">Publicatiedatum</label>
+          <input
+            id="publicatiedatum"
+            name="publicatiedatum"
+            type="date"
+            value={waarden.publicatiedatum}
+            onChange={wijzig}
+          />
+        </div>
         {fout && (
           <div role="alert">
             <p>{fout}</p>

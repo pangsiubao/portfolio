@@ -56,9 +56,9 @@ export default function ProjectDetail() {
   }
 
   return (
-    <article className="section container">
+    <article className="section container detail">
       <Link to="/projecten">← Terug naar projecten</Link>
-      {melding && <p role="status">{melding}</p>}
+      {melding && <p className="melding" role="status">{melding}</p>}
 
       <h1>{project.titel}</h1>
       <p className="card-meta">
@@ -77,7 +77,7 @@ export default function ProjectDetail() {
       )}
 
       {kanSchrijven && (
-        <div>
+        <div className="knoppen">
           <Link to={`/projecten/${id}/bewerken`}>Wijzigen</Link>{' '}
           <button type="button" onClick={handleVerwijderen}>Verwijderen</button>
         </div>

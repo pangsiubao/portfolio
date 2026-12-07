@@ -91,22 +91,27 @@ export default function ProjectFormulier() {
     <section className="section container">
       <h1>{isBewerken ? 'Project wijzigen' : 'Nieuw project'}</h1>
 
-      <form onSubmit={handleSubmit} noValidate>
-        <label htmlFor="titel">Titel</label>
-        <input id="titel" name="titel" required maxLength={100} value={waarden.titel} onChange={wijzig} />
-
-        <label htmlFor="beschrijving">Beschrijving</label>
-        <textarea id="beschrijving" name="beschrijving" required rows={5} value={waarden.beschrijving} onChange={wijzig} />
-
-        <label htmlFor="categorie">Categorie</label>
-        <input id="categorie" name="categorie" required value={waarden.categorie} onChange={wijzig} />
-
-        <label htmlFor="gitHubUrl">GitHub-link (optioneel)</label>
-        <input id="gitHubUrl" name="gitHubUrl" type="url" value={waarden.gitHubUrl} onChange={wijzig} />
-
-        <label htmlFor="datum">Datum</label>
-        <input id="datum" name="datum" type="date" value={waarden.datum} onChange={wijzig} />
-
+      <form className="formulier" onSubmit={handleSubmit} noValidate>
+        <div className="veld">
+          <label htmlFor="titel">Titel</label>
+          <input id="titel" name="titel" required maxLength={100} value={waarden.titel} onChange={wijzig} />
+        </div>
+        <div className="veld">
+          <label htmlFor="beschrijving">Beschrijving</label>
+          <textarea id="beschrijving" name="beschrijving" required rows={5} value={waarden.beschrijving} onChange={wijzig} />
+        </div>
+        <div className="veld">
+          <label htmlFor="categorie">Categorie</label>
+          <input id="categorie" name="categorie" required value={waarden.categorie} onChange={wijzig} />
+        </div>
+        <div className="veld">
+          <label htmlFor="gitHubUrl">GitHub-link (optioneel)</label>
+          <input id="gitHubUrl" name="gitHubUrl" type="url" value={waarden.gitHubUrl} onChange={wijzig} />
+        </div>
+        <div className="veld">
+          <label htmlFor="datum">Datum</label>
+          <input id="datum" name="datum" type="date" value={waarden.datum} onChange={wijzig} />
+        </div>
         {fout && (
           <div role="alert">
             <p>{fout}</p>

@@ -31,7 +31,7 @@ export default function Projecten() {
       <section className="hero">
         <h1>Projecten</h1>
       </section>
-      {melding && <p className="container status" role="status">{melding}</p>}
+      {melding && <p className="container status melding" role="status">{melding}</p>}
       {kanSchrijven && (
         <p className="container">
           <Link to="/projecten/nieuw">+ Nieuw project</Link>

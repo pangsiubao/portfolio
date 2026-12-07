@@ -22,7 +22,7 @@ export default function Rechten() {
   }
 
   return (
-    <section className="section container">
+    <section className="section container detail rechten">
       <h1>Rechten testen</h1>
       <p>
         Je bent nu:{' '}

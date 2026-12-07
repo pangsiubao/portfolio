@@ -31,7 +31,7 @@ export default function Blogs() {
       <section className="hero">
         <h1>Blogs</h1>
       </section>
-      {melding && <p className="container status" role="status">{melding}</p>}
+      {melding && <p className="container status melding" role="status">{melding}</p>}
       {kanSchrijven && (
         <p className="container">
           <Link to="/blogs/nieuw">+ Nieuwe blog</Link>

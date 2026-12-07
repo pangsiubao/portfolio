@@ -55,9 +55,9 @@ export default function BlogDetail() {
   }
 
   return (
-    <article className="section container">
+    <article className="section container detail">
       <Link to="/blogs">← Terug naar blogs</Link>
-      {melding && <p role="status">{melding}</p>}
+      {melding && <p className="melding" role="status">{melding}</p>}
 
       <h1>{blogPost.titel}</h1>
       <p className="card-meta">
@@ -68,7 +68,7 @@ export default function BlogDetail() {
       <p style={{ whiteSpace: 'pre-line' }}>{blogPost.inhoud}</p>
 
       {kanSchrijven && (
-        <div>
+        <div className="knoppen">
           <Link to={`/blogs/${id}/bewerken`}>Wijzigen</Link>{' '}
           <button type="button" onClick={handleVerwijderen}>Verwijderen</button>
         </div>
