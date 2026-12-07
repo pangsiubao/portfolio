@@ -1,10 +1,14 @@
 import { useEffect, useState } from 'react'
+import { Link, useLocation } from 'react-router'
+import { useAuth } from '../context/auth'
 import { getBlogposts } from '../api/blogposts'
 import BlogPostCard from '../components/BlogPostCard'
 
 export default function Blogs() {
   const [blogPosts, setBlogPosts] = useState([])
   const [laden, setLaden] = useState(true)
+  const { kanSchrijven } = useAuth()
+  const melding = useLocation().state?.melding // bijv. na verwijderen
   const [fout, setFout] = useState(null)
 
   useEffect(() => {
@@ -27,6 +31,12 @@ export default function Blogs() {
       <section className="hero">
         <h1>Blogs</h1>
       </section>
+      {melding && <p className="container status" role="status">{melding}</p>}
+      {kanSchrijven && (
+        <p className="container">
+          <Link to="/blogs/nieuw">+ Nieuwe blog</Link>
+        </p>
+      )}
       <section className="section" aria-label="Blogoverzicht">
         {laden && <p className="container status" role="status">Blogs laden…</p>}
         {fout && <p className="container status" role="alert">{fout}</p>}

@@ -1,10 +1,14 @@
 import { useEffect, useState } from 'react'
+import { Link, useLocation } from 'react-router'
+import { useAuth } from '../context/auth'
 import { getProjects } from '../api/projects'
 import ProjectCard from '../components/ProjectCard'
 
 export default function Projecten() {
   const [projecten, setProjecten] = useState([])
   const [laden, setLaden] = useState(true)
+  const { kanSchrijven } = useAuth()
+  const melding = useLocation().state?.melding // bijv. na verwijderen
   const [fout, setFout] = useState(null)
 
   useEffect(() => {
@@ -27,6 +31,12 @@ export default function Projecten() {
       <section className="hero">
         <h1>Projecten</h1>
       </section>
+      {melding && <p className="container status" role="status">{melding}</p>}
+      {kanSchrijven && (
+        <p className="container">
+          <Link to="/projecten/nieuw">+ Nieuw project</Link>
+        </p>
+      )}
       <section className="section" aria-label="Projectenoverzicht">
         {laden && <p className="container status" role="status">Projecten laden…</p>}
         {fout && <p className="container status" role="alert">{fout}</p>}

@@ -1,12 +1,19 @@
 import { useEffect, useState } from 'react'
-import { Link, useParams } from 'react-router'
-import { getBlogpost } from '../api/blogposts'
+import { Link, useLocation, useNavigate, useParams } from 'react-router'
+import { deleteBlogpost, getBlogpost } from '../api/blogposts'
+import { foutTekst } from '../api/foutmelding'
+import { useAuth } from '../context/auth'
 
 export default function BlogDetail() {
   const { id } = useParams()
+  const { kanSchrijven } = useAuth()
+  const navigate = useNavigate()
+  const melding = useLocation().state?.melding
+
   const [blogPost, setBlogPost] = useState(null)
   const [laden, setLaden] = useState(true)
   const [fout, setFout] = useState(null)
+  const [verwijderFout, setVerwijderFout] = useState(null)
 
   useEffect(() => {
     const controller = new AbortController()
@@ -25,6 +32,17 @@ export default function BlogDetail() {
     return () => controller.abort()
   }, [id])
 
+  async function handleVerwijderen() {
+    if (!window.confirm(`Weet je zeker dat je "${blogPost.titel}" wilt verwijderen?`)) return
+
+    try {
+      await deleteBlogpost(id)
+      navigate('/blogs', { state: { melding: `"${blogPost.titel}" is verwijderd.` } })
+    } catch (err) {
+      setVerwijderFout(foutTekst(err))
+    }
+  }
+
   if (laden) return <p className="container status" role="status">Blog laden…</p>
 
   if (fout) {
@@ -39,6 +57,8 @@ export default function BlogDetail() {
   return (
     <article className="section container">
       <Link to="/blogs">← Terug naar blogs</Link>
+      {melding && <p role="status">{melding}</p>}
+
       <h1>{blogPost.titel}</h1>
       <p className="card-meta">
         <time dateTime={blogPost.publicatiedatum}>
@@ -46,6 +66,14 @@ export default function BlogDetail() {
         </time>
       </p>
       <p style={{ whiteSpace: 'pre-line' }}>{blogPost.inhoud}</p>
+
+      {kanSchrijven && (
+        <div>
+          <Link to={`/blogs/${id}/bewerken`}>Wijzigen</Link>{' '}
+          <button type="button" onClick={handleVerwijderen}>Verwijderen</button>
+        </div>
+      )}
+      {verwijderFout && <p role="alert">{verwijderFout}</p>}
     </article>
   )
 }

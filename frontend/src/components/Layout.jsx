@@ -19,6 +19,7 @@ export default function Layout() {
             <li><NavLink to="/" end>Wie ben ik</NavLink></li>
             <li><NavLink to="/projecten">Projecten</NavLink></li>
             <li><NavLink to="/blogs">Blogs</NavLink></li>
+            <li><NavLink to="/rechten">Rechten testen</NavLink></li>
             {!bezig && !gebruiker && (
               <>
                 <li><NavLink to="/login">Inloggen</NavLink></li>
