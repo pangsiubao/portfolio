@@ -1,0 +1,19 @@
+server {
+    listen 80;
+    root /usr/share/nginx/html;
+    index index.html;
+
+    # Alles onder /api/ doorsturen naar de backend-container.
+    # Voor de browser lijkt alles van één adres te komen: geen CORS nodig en de cookies blijven same-site.
+    location /api/ {
+        proxy_pass ${BACKEND_URL};
+        proxy_ssl_server_name on;   # nodig als BACKEND_URL met https:// begint (Azure)
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    }
+
+    # React Router: een onbekend pad (bv. /projecten/3 na verversen) krijgt index.html,
+    # daarna kiest React zelf de juiste pagina.
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+}

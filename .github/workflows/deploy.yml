@@ -1,0 +1,79 @@
+name: Testen en publiceren naar Azure
+
+on:
+  push:
+    branches: [main]      # automatisch bij elke push naar main
+  workflow_dispatch:      # of handmatig via het tabblad Actions
+
+# Nooit twee publicaties tegelijk
+concurrency:
+  group: azure-publicatie
+  cancel-in-progress: false
+
+env:
+  ACR_NAAM: ${{ vars.ACR_NAAM }}
+  RESOURCE_GROUP: ${{ vars.RESOURCE_GROUP }}
+  API_APP: portfolio-api
+  WEB_APP: portfolio-web
+
+jobs:
+  # 1. Controleren: backendtests + React-productiebuild
+  controleren:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Backendtests
+        run: dotnet test backend/PortfolioApi.slnx
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: React-productiebuild
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run build
+
+  # 2. Publiceren: draait alleen als 'controleren' geslaagd is
+  publiceren:
+    needs: controleren
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write     # nodig om met OIDC (zonder wachtwoord) bij Azure in te loggen
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Inloggen bij Azure
+        uses: azure/login@v3
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Inloggen bij de container registry
+        run: az acr login --name "$ACR_NAAM"
+
+      - name: Images bouwen en pushen
+        run: |
+          REGISTRY="$ACR_NAAM.azurecr.io"
+          docker build -t "$REGISTRY/portfolio-api:${{ github.sha }}" ./backend
+          docker build -t "$REGISTRY/portfolio-web:${{ github.sha }}" ./frontend
+          docker push "$REGISTRY/portfolio-api:${{ github.sha }}"
+          docker push "$REGISTRY/portfolio-web:${{ github.sha }}"
+
+      - name: Azure Container Apps bijwerken
+        run: |
+          REGISTRY="$ACR_NAAM.azurecr.io"
+          az containerapp update --name "$API_APP" --resource-group "$RESOURCE_GROUP" \
+            --image "$REGISTRY/portfolio-api:${{ github.sha }}"
+          az containerapp update --name "$WEB_APP" --resource-group "$RESOURCE_GROUP" \
+            --image "$REGISTRY/portfolio-web:${{ github.sha }}"

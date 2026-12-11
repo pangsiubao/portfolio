@@ -1,0 +1,84 @@
+/* Extra opmaak voor onderdelen die de oude site nog niet had (detailpagina's, knoppen, meldingen). */
+
+.detail {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 800px;
+}
+
+.knoppen {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.knoppen button,
+.rechten button {
+  padding: 10px 22px;
+  border: 2px solid var(--color-dark);
+  border-radius: 4px;
+  font: inherit;
+  font-weight: 700;
+  background-color: var(--color-white);
+  color: var(--color-dark);
+  cursor: pointer;
+}
+
+.knoppen button:hover,
+.rechten button:hover {
+  background-color: var(--color-dark);
+  color: var(--color-white);
+}
+
+.melding {
+  font-weight: 700;
+}
+
+/* Navigatie: alles op één lijn, en de uitlogknop ziet eruit als een gewone menulink. */
+.nav-bar ul {
+  align-items: center;
+}
+
+.nav-bar .gebruiker {
+  color: var(--color-muted);
+}
+
+.nav-bar button {
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.nav-bar button:hover,
+.nav-bar button:focus-visible {
+  text-decoration: underline;
+}
+
+/* Knoppen die eigenlijk links zijn: "+ Nieuw project", "+ Nieuwe blog" en "Wijzigen". */
+.knop {
+  display: inline-block;
+  padding: 10px 22px;
+  border: 2px solid var(--color-dark);
+  border-radius: 4px;
+  font-weight: 700;
+  background-color: var(--color-dark);
+  color: var(--color-white);
+  text-decoration: none;
+}
+
+.knop:hover,
+.knop:focus-visible {
+  background-color: var(--color-white);
+  color: var(--color-dark);
+  text-decoration: none;
+}
+
+.knop-balk {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 24px;
+}
