@@ -8,6 +8,8 @@ using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using PortfolioApi.Data;
+using Microsoft.AspNetCore.Mvc.Testing.Handlers;
+using PortfolioApi.Tests.Helpers;
 
 namespace PortfolioApi.Tests.Integratie;
 
@@ -40,14 +42,16 @@ public class PortfolioApiFactory : WebApplicationFactory<Program>
         scope.ServiceProvider.GetRequiredService<PortfolioDbContext>().Database.EnsureCreated();
     }
 
+    // Een client zoals de browser: bewaart cookies en stuurt bij schrijfverzoeken een CSRF-token mee.
+    // Volgorde: eerst CsrfHandler, dan de cookie-handler, zodat ook het token-verzoek de cookies meekrijgt.
+    public HttpClient MaakBrowserClient() =>
+        CreateDefaultClient(new Uri("https://localhost"), new CsrfHandler(), new CookieContainerHandler());
+
     // Registreert een gebruiker, geeft (optioneel) een extra rol en logt in.
     // De HttpClient bewaart de cookie en stuurt die bij volgende verzoeken mee.
     public async Task<HttpClient> MaakIngelogdeClientAsync(string? rol = null)
     {
-        var client = CreateClient(new WebApplicationFactoryClientOptions
-        {
-            BaseAddress = new Uri("https://localhost")
-        });
+        var client = MaakBrowserClient();
         var email = $"{Guid.NewGuid()}@test.nl";
         var wachtwoord = TestWachtwoord;
 

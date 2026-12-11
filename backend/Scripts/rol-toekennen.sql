@@ -1,7 +1,7 @@
 USE PortfolioDb;
 
-DECLARE @Email nvarchar(256) = N'admin@email.com';
-DECLARE @Rol   nvarchar(256) = N'Admin';   -- N'Gast', N'Editor' of N'Admin'
+DECLARE @Email nvarchar(256) = N'';
+DECLARE @Rol   nvarchar(256) = N'';   -- N'Gast', N'Editor' of N'Admin'
 
 DECLARE @UserId nvarchar(450) = (SELECT Id FROM AspNetUsers WHERE NormalizedEmail = UPPER(@Email));
 DECLARE @RoleId nvarchar(450) = (SELECT Id FROM AspNetRoles WHERE NormalizedName = UPPER(@Rol));

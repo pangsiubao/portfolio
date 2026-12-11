@@ -18,8 +18,7 @@ public class AuthTests : IClassFixture<PortfolioApiFactory>
         _factory.MaakDatabase();
     }
 
-    private HttpClient NieuweClient() =>
-        _factory.CreateClient(new WebApplicationFactoryClientOptions { BaseAddress = new Uri("https://localhost") });
+    private HttpClient NieuweClient() => _factory.MaakBrowserClient();
 
     [Fact]
     public async Task Register_NieuweGebruiker_KrijgtRolGast()
@@ -106,6 +105,40 @@ public class AuthTests : IClassFixture<PortfolioApiFactory>
         // Assert
         Assert.Equal(HttpStatusCode.NoContent, logout.StatusCode);
         Assert.Equal(HttpStatusCode.Unauthorized, me.StatusCode);
+    }
+
+    [Fact]
+    public async Task Post_ZonderCsrfToken_Geeft400_MetToken201()
+    {
+        // Arrange: een gewone client (wél cookies, géén automatische CsrfHandler)
+        var client = _factory.CreateClient(new WebApplicationFactoryClientOptions { BaseAddress = new Uri("https://localhost") });
+        var gegevens = new { email = "csrf@test.nl", wachtwoord = PortfolioApiFactory.TestWachtwoord };
+
+        async Task<HttpResponseMessage> PostMetToken(string url, object inhoud)
+        {
+            var csrf = await client.GetFromJsonAsync<CsrfTokenDto>("/api/auth/csrf");
+            var verzoek = new HttpRequestMessage(HttpMethod.Post, url) { Content = JsonContent.Create(inhoud) };
+            verzoek.Headers.Add("X-CSRF-TOKEN", csrf!.Token);
+            return await client.SendAsync(verzoek);
+        }
+
+        (await PostMetToken("/api/auth/register", gegevens)).EnsureSuccessStatusCode();
+        using (var scope = _factory.Services.CreateScope())
+        {
+            var userManager = scope.ServiceProvider.GetRequiredService<UserManager<IdentityUser>>();
+            var gebruiker = await userManager.FindByEmailAsync(gegevens.email);
+            await userManager.AddToRoleAsync(gebruiker!, Rollen.Editor);
+        }
+        (await PostMetToken("/api/auth/login", gegevens)).EnsureSuccessStatusCode();
+        var blog = new { titel = "CSRF", inhoud = "Test", publicatiedatum = "2026-11-01" };
+
+        // Act: ingelogd als Editor, één keer zonder en één keer met token
+        var zonderToken = await client.PostAsJsonAsync("/api/blogposts", blog);
+        var metToken = await PostMetToken("/api/blogposts", blog);
+
+        // Assert: alleen het ontbrekende token maakt het verschil
+        Assert.Equal(HttpStatusCode.BadRequest, zonderToken.StatusCode);
+        Assert.Equal(HttpStatusCode.Created, metToken.StatusCode);
     }
 
     [Fact]

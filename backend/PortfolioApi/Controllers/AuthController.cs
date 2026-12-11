@@ -1,4 +1,5 @@
 using System.Security.Claims;
+using Microsoft.AspNetCore.Antiforgery;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -19,6 +20,16 @@ public class AuthController : ControllerBase
     {
         _userManager = userManager;
         _signInManager = signInManager;
+    }
+
+        // GET api/auth/csrf  -> geeft een CSRF-token voor de huidige gebruiker (ingelogd of niet).
+    // Het token hoort bij wie er ingelogd is: na inloggen of uitloggen is een nieuw token nodig.
+    [HttpGet("csrf")]
+    public ActionResult<CsrfTokenDto> Csrf([FromServices] IAntiforgery antiforgery)
+    {
+        // Zet ook de bijbehorende (HttpOnly) cookie PortfolioCsrf in het antwoord.
+        var tokens = antiforgery.GetAndStoreTokens(HttpContext);
+        return Ok(new CsrfTokenDto { Token = tokens.RequestToken! });
     }
 
     // POST api/auth/register
