@@ -41,7 +41,7 @@ export default function Layout() {
         <Outlet />
       </main>
       <footer>
-        <p>© 2026 Tine Siu</p>
+        <p>© 2026 Tine Siu · Gepubliceerd met GitHub Actions op Azure</p>
       </footer>
     </>
   )
